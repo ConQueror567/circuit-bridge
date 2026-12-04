@@ -1,0 +1,16 @@
+{
+  "top": "bank",
+  "blocks": {
+    "bank": [{"ref": "M", "block": "module", "count": 32}],
+    "module": [{"ref": "CH", "block": "divider", "count": 32}],
+    "divider": [{"ref": "R1", "part": "10k"}, {"ref": "R2", "part": "10k"}]
+  },
+  "catalog": {
+    "10k": {
+      "value": "10000", "package": "0805", "ratings": "10 kOhm, 1%, 0.125 W",
+      "manufacturer": "Vishay Dale", "mpn": "CRCW080510K0FKEA",
+      "supplier_url": "https://www.digikey.com/en/products/detail/vishay-dale/CRCW080510K0FKEA/1180897"
+    },
+    "1k": {"value": "1000", "package": "0805", "ratings": "1 kOhm, 1%, 0.125 W"}
+  }
+}

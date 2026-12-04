@@ -1,0 +1,32 @@
+name: Check plugin
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test project verification and purchasing lists
+        run: python -m unittest discover -s tests
+      - name: Build the Windows package
+        shell: pwsh
+        run: ./Setup.ps1
+      - name: Check both catalogs and the packaged commands
+        shell: pwsh
+        run: |
+          $market = Resolve-Path .local/marketplace
+          $codex = Get-Content -Raw "$market/.agents/plugins/marketplace.json" | ConvertFrom-Json
+          $claude = Get-Content -Raw "$market/.claude-plugin/marketplace.json" | ConvertFrom-Json
+          $package = Join-Path $market $codex.plugins[0].source.path
+          if ((Resolve-Path $package).Path -ne (Resolve-Path (Join-Path $market $claude.plugins[0].source)).Path) { throw 'Catalog paths differ' }
+          $manifest = Get-Content -Raw "$package/.codex-plugin/plugin.json" | ConvertFrom-Json
+          foreach ($file in $manifest.interface.logo, $manifest.mcpServers, 'LICENSE', 'Run-Project.ps1') {
+            if (!(Test-Path -LiteralPath (Join-Path $package $file) -PathType Leaf)) { throw "Missing $file" }
+          }
+          foreach ($cmd in 'build','simulate','verify','compare','repair','bom') {
+            if (!(Test-Path "$package/skills/$cmd/SKILL.md")) { throw "Missing command $cmd" }
+          }

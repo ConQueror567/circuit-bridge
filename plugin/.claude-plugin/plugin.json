@@ -1,0 +1,8 @@
+{
+  "name": "circuit-bridge",
+  "version": "0.5.0",
+  "author": {"name": "Circuit Bridge contributors"},
+  "license": "MIT",
+  "icon": "./skills/circuit-bridge/assets/icon.png",
+  "description": "Build and repair circuits in MATLAB, run local verification, and generate a purchasing list."
+}

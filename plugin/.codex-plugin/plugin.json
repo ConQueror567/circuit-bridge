@@ -1,0 +1,17 @@
+{
+  "name": "circuit-bridge",
+  "version": "0.5.0",
+  "description": "Run engineering work in local MATLAB.",
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Circuit Bridge",
+    "shortDescription": "Connect to MATLAB on Windows.",
+    "longDescription": "Build and repair user-defined circuits, run MATLAB testbenches, and export verification evidence and a purchasing list.",
+    "category": "Productivity",
+    "brandColor": "#082F36",
+    "composerIcon": "./skills/circuit-bridge/assets/icon.png",
+    "logo": "./skills/circuit-bridge/assets/icon.png",
+    "defaultPrompt": ["Build a circuit from my requirements", "Verify and repair my circuit, then prepare the parts list"]
+  }
+}

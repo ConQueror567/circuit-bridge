@@ -1,0 +1,19 @@
+{
+  "name": "1024-channel divider bank, unloaded DC",
+  "inputs": ["verify_bank.m"],
+  "assembly": "assembly.json",
+  "verification_files": ["verify_bank.m"],
+  "cases": [{
+    "id": "five-volt-supply",
+    "entry": "verify_bank.m",
+    "engine": "matlab",
+    "checks": {
+      "channels": {"unit": "count", "min": 1024, "max": 1024},
+      "nominal_low": {"unit": "V", "min": 2.4999, "max": 2.5001},
+      "nominal_high": {"unit": "V", "min": 2.4999, "max": 2.5001},
+      "worst_low": {"unit": "V", "min": 2.4749},
+      "worst_high": {"unit": "V", "max": 2.5251},
+      "supply_current": {"unit": "A", "min": 0.2559, "max": 0.2561}
+    }
+  }]
+}
